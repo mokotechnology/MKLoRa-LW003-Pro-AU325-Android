@@ -1,0 +1,8 @@
+<paths>
+    <external-path
+        name="log"
+        path="LW003Pro-AU325/" />
+    <external-path
+        name="*"
+        path="." />
+</paths>
