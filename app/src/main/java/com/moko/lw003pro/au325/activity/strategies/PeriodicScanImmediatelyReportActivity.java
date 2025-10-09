@@ -190,12 +190,12 @@ public class PeriodicScanImmediatelyReportActivity extends BaseActivity {
             return;
         }
         final int duration = Integer.parseInt(durationStr);
-        if (duration < 3 || duration > 65535) {
+        if (duration < 100 || duration > 65535) {
             ToastUtils.showToast(this, "Para error!");
             return;
         }
         final int interval = Integer.parseInt(intervalStr);
-        if (interval < 3 || interval > 65535) {
+        if (interval < 1 || interval > 65535) {
             ToastUtils.showToast(this, "Para error!");
             return;
         }

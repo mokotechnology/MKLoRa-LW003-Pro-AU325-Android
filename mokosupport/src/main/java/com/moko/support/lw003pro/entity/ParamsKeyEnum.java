@@ -324,8 +324,18 @@ public enum ParamsKeyEnum implements Serializable {
     KEY_SYNC_ENABLE(0x0902),
 
     //// AU325参数
+    // 蓝牙扫描信道选择
     KEY_FILTER_SCAN_CHANNELS(0x0B00),
-
+    // KIO_AU325设备过滤开关
+    KEY_FILTER_AU325_ENABLE(0x0B10),
+    // KIO_AU325单按钮报警数量过滤
+    KEY_FILTER_AU325_BTN_CLICK(0x0B11),
+    // KIO_AU325双按钮报警数量过滤
+    KEY_FILTER_AU325_BTN_CLICK_TWO(0x0B12),
+    // KIO_AU325过滤button_click_s_max
+    KEY_FILTER_AU325_BTN_CLICK_MAX(0x0B13),
+    // KIO_AU325上报内容
+    KEY_PAYLOAD_AU325_INFO(0x0B20)
     ;
 
     private int paramsKey;

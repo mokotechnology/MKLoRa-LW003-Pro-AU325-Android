@@ -140,6 +140,11 @@ public class PayloadContentSelectionActivity extends BaseActivity {
         startActivity(new Intent(this, PayloadMKPIRContentActivity.class));
     }
 
+    public void onAU325Content(View view) {
+        if (isWindowLocked()) return;
+        startActivity(new Intent(this, PayloadAU325ContentActivity.class));
+    }
+
     public void onOtherTypeContent(View view) {
         if (isWindowLocked()) return;
         startActivity(new Intent(this, PayloadOtherTypeContentActivity.class));

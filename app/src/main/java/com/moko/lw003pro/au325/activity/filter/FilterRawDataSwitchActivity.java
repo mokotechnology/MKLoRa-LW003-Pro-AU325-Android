@@ -115,7 +115,7 @@ public class FilterRawDataSwitchActivity extends BaseActivity {
                                 // read
                                 switch (configKeyEnum) {
                                     case KEY_FILTER_RAW_DATA:
-                                        if (length == 13) {
+                                        if (length == 14) {
                                             dismissSyncProgressDialog();
                                             mBind.tvFilterByOther.setText(value[5] == 1 ? "ON" : "OFF");
                                             mBind.tvFilterByIbeacon.setText(value[6] == 1 ? "ON" : "OFF");
@@ -130,6 +130,7 @@ public class FilterRawDataSwitchActivity extends BaseActivity {
                                             mBind.tvFilterByPir.setText(value[15] == 1 ? "ON" : "OFF");
                                             mBind.tvFilterByTof.setText(value[16] == 1 ? "ON" : "OFF");
                                             mBind.tvFilterByBxpIbeacon.setText(value[17] == 1 ? "ON" : "OFF");
+                                            mBind.tvFilterByAu325.setText(value[18] == 1 ? "ON" : "OFF");
                                             isBXPAccOpen = value[10] == 1;
                                             isBXPTHOpen = value[11] == 1;
                                             isBXPDeviceOpen = value[13] == 1;
@@ -265,6 +266,13 @@ public class FilterRawDataSwitchActivity extends BaseActivity {
         if (isWindowLocked())
             return;
         Intent i = new Intent(this, FilterMKTOFActivity.class);
+        startFilterRawData.launch(i);
+    }
+
+    public void onFilterByAU325(View view) {
+        if (isWindowLocked())
+            return;
+        Intent i = new Intent(this, FilterAU325Activity.class);
         startFilterRawData.launch(i);
     }
 

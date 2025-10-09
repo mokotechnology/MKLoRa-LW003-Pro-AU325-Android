@@ -19,6 +19,7 @@ import androidx.annotation.IntRange;
 public class OrderTaskAssembler {
     ///////////////////////////////////////////////////////////////////////////
     // READ
+
     ///////////////////////////////////////////////////////////////////////////
 
     public static OrderTask getManufacturer() {
@@ -246,6 +247,7 @@ public class OrderTaskAssembler {
         task.setData(ParamsKeyEnum.KEY_FILTER_PHY);
         return task;
     }
+
     public static OrderTask getFilterBleScanChannels() {
         ParamsReadTask task = new ParamsReadTask();
         task.setData(ParamsKeyEnum.KEY_FILTER_SCAN_CHANNELS);
@@ -513,6 +515,30 @@ public class OrderTaskAssembler {
     public static OrderTask getFilterOtherRules() {
         ParamsReadTask task = new ParamsReadTask();
         task.setData(ParamsKeyEnum.KEY_FILTER_OTHER_RULES);
+        return task;
+    }
+
+    public static OrderTask getFilterAU325Enable() {
+        ParamsReadTask task = new ParamsReadTask();
+        task.setData(ParamsKeyEnum.KEY_FILTER_AU325_ENABLE);
+        return task;
+    }
+
+    public static OrderTask getFilterAU325BtnClick() {
+        ParamsReadTask task = new ParamsReadTask();
+        task.setData(ParamsKeyEnum.KEY_FILTER_AU325_BTN_CLICK);
+        return task;
+    }
+
+    public static OrderTask getFilterAU325BtnClickTwo() {
+        ParamsReadTask task = new ParamsReadTask();
+        task.setData(ParamsKeyEnum.KEY_FILTER_AU325_BTN_CLICK_TWO);
+        return task;
+    }
+
+    public static OrderTask getFilterAU325BtnClickMax() {
+        ParamsReadTask task = new ParamsReadTask();
+        task.setData(ParamsKeyEnum.KEY_FILTER_AU325_BTN_CLICK_MAX);
         return task;
     }
 
@@ -841,6 +867,12 @@ public class OrderTaskAssembler {
         return task;
     }
 
+    public static OrderTask getPayloadAU325Content() {
+        ParamsReadTask task = new ParamsReadTask();
+        task.setData(ParamsKeyEnum.KEY_PAYLOAD_AU325_INFO);
+        return task;
+    }
+
     public static OrderTask getReportDataMaxLength() {
         ParamsReadTask task = new ParamsReadTask();
         task.setData(ParamsKeyEnum.KEY_REPORT_DATA_MAX_LENGTH);
@@ -897,6 +929,7 @@ public class OrderTaskAssembler {
 
     ///////////////////////////////////////////////////////////////////////////
     // WRITE
+
     ///////////////////////////////////////////////////////////////////////////
     public static OrderTask setPassword(String password) {
         SetPasswordTask task = new SetPasswordTask();
@@ -970,13 +1003,9 @@ public class OrderTaskAssembler {
         return task;
     }
 
-    public static OrderTask setIndicatorStatus(@IntRange(from = 0, to = 1) int lowPowerStatus,
-                                               @IntRange(from = 0, to = 1) int chargingStatus,
-                                               @IntRange(from = 0, to = 1) int bleAdvStatus) {
+    public static OrderTask setIndicatorStatus(@IntRange(from = 0, to = 1) int lowPowerStatus, @IntRange(from = 0, to = 1) int chargingStatus, @IntRange(from = 0, to = 1) int bleAdvStatus) {
         ParamsWriteTask task = new ParamsWriteTask();
-        task.setIndicatorStatus(lowPowerStatus,
-                chargingStatus,
-                bleAdvStatus);
+        task.setIndicatorStatus(lowPowerStatus, chargingStatus, bleAdvStatus);
         return task;
     }
 
@@ -1067,6 +1096,7 @@ public class OrderTaskAssembler {
         task.setFilterBleScanPhy(type);
         return task;
     }
+
     public static OrderTask setFilterBleScanChannel(@IntRange(from = 0, to = 0xC0) int channel) {
         ParamsWriteTask task = new ParamsWriteTask();
         task.setFilterBleScanChannel(channel);
@@ -1109,15 +1139,9 @@ public class OrderTaskAssembler {
         return task;
     }
 
-    public static OrderTask setFilterRawData(int unknown, int ibeacon,
-                                             int eddystone_uid, int eddystone_url, int eddystone_tlm,
-                                             int bxp_acc, int bxp_th,
-                                             int mkibeacon, int mkibeacon_acc) {
+    public static OrderTask setFilterRawData(int unknown, int ibeacon, int eddystone_uid, int eddystone_url, int eddystone_tlm, int bxp_acc, int bxp_th, int mkibeacon, int mkibeacon_acc) {
         ParamsWriteTask task = new ParamsWriteTask();
-        task.setFilterRawData(unknown, ibeacon,
-                eddystone_uid, eddystone_url, eddystone_tlm,
-                bxp_acc, bxp_th,
-                mkibeacon, mkibeacon_acc);
+        task.setFilterRawData(unknown, ibeacon, eddystone_uid, eddystone_url, eddystone_tlm, bxp_acc, bxp_th, mkibeacon, mkibeacon_acc);
         return task;
     }
 
@@ -1127,15 +1151,13 @@ public class OrderTaskAssembler {
         return task;
     }
 
-    public static OrderTask setFilterIBeaconMajorRange(@IntRange(from = 0, to = 65535) int min,
-                                                       @IntRange(from = 0, to = 65535) int max) {
+    public static OrderTask setFilterIBeaconMajorRange(@IntRange(from = 0, to = 65535) int min, @IntRange(from = 0, to = 65535) int max) {
         ParamsWriteTask task = new ParamsWriteTask();
         task.setFilterIBeaconMajorRange(min, max);
         return task;
     }
 
-    public static OrderTask setFilterIBeaconMinorRange(@IntRange(from = 0, to = 65535) int min,
-                                                       @IntRange(from = 0, to = 65535) int max) {
+    public static OrderTask setFilterIBeaconMinorRange(@IntRange(from = 0, to = 65535) int min, @IntRange(from = 0, to = 65535) int max) {
         ParamsWriteTask task = new ParamsWriteTask();
         task.setFilterIBeaconMinorRange(min, max);
         return task;
@@ -1153,15 +1175,13 @@ public class OrderTaskAssembler {
         return task;
     }
 
-    public static OrderTask setFilterMKIBeaconMajorRange(@IntRange(from = 0, to = 65535) int min,
-                                                         @IntRange(from = 0, to = 65535) int max) {
+    public static OrderTask setFilterMKIBeaconMajorRange(@IntRange(from = 0, to = 65535) int min, @IntRange(from = 0, to = 65535) int max) {
         ParamsWriteTask task = new ParamsWriteTask();
         task.setFilterBXPIBeaconMajorRange(min, max);
         return task;
     }
 
-    public static OrderTask setFilterMKIBeaconMinorRange(@IntRange(from = 0, to = 65535) int min,
-                                                         @IntRange(from = 0, to = 65535) int max) {
+    public static OrderTask setFilterMKIBeaconMinorRange(@IntRange(from = 0, to = 65535) int min, @IntRange(from = 0, to = 65535) int max) {
         ParamsWriteTask task = new ParamsWriteTask();
         task.setFilterBXPIBeaconMinorRange(min, max);
         return task;
@@ -1227,15 +1247,13 @@ public class OrderTaskAssembler {
         return task;
     }
 
-    public static OrderTask setFilterMkPirMajorRange(@IntRange(from = 0, to = 65535) int min,
-                                                     @IntRange(from = 0, to = 65535) int max) {
+    public static OrderTask setFilterMkPirMajorRange(@IntRange(from = 0, to = 65535) int min, @IntRange(from = 0, to = 65535) int max) {
         ParamsWriteTask task = new ParamsWriteTask();
         task.setFilterMkPirMajorRange(min, max);
         return task;
     }
 
-    public static OrderTask setFilterMkPirMinorRange(@IntRange(from = 0, to = 65535) int min,
-                                                     @IntRange(from = 0, to = 65535) int max) {
+    public static OrderTask setFilterMkPirMinorRange(@IntRange(from = 0, to = 65535) int min, @IntRange(from = 0, to = 65535) int max) {
         ParamsWriteTask task = new ParamsWriteTask();
         task.setFilterMkPirMinorRange(min, max);
         return task;
@@ -1259,10 +1277,7 @@ public class OrderTaskAssembler {
         return task;
     }
 
-    public static OrderTask setFilterBXPButtonRules(@IntRange(from = 0, to = 1) int singleEnable,
-                                                    @IntRange(from = 0, to = 1) int doubleEnable,
-                                                    @IntRange(from = 0, to = 1) int longEnable,
-                                                    @IntRange(from = 0, to = 1) int abnormalEnable) {
+    public static OrderTask setFilterBXPButtonRules(@IntRange(from = 0, to = 1) int singleEnable, @IntRange(from = 0, to = 1) int doubleEnable, @IntRange(from = 0, to = 1) int longEnable, @IntRange(from = 0, to = 1) int abnormalEnable) {
         ParamsWriteTask task = new ParamsWriteTask();
         task.setFilterBXPButtonRules(singleEnable, doubleEnable, longEnable, abnormalEnable);
         return task;
@@ -1349,6 +1364,30 @@ public class OrderTaskAssembler {
     public static OrderTask setFilterNameRules(ArrayList<String> filterOtherRules) {
         ParamsWriteTask task = new ParamsWriteTask();
         task.setFilterNameRules(filterOtherRules);
+        return task;
+    }
+
+    public static OrderTask setFilterAU325Enable(@IntRange(from = 0, to = 1) int enable) {
+        ParamsWriteTask task = new ParamsWriteTask();
+        task.setFilterAU325Enable(enable);
+        return task;
+    }
+
+    public static OrderTask setFilterAU325BtnClick(@IntRange(from = 0, to = 1) int enable) {
+        ParamsWriteTask task = new ParamsWriteTask();
+        task.setFilterAU325BtnClick(enable);
+        return task;
+    }
+
+    public static OrderTask setFilterAU325BtnClickTwo(@IntRange(from = 0, to = 1) int enable) {
+        ParamsWriteTask task = new ParamsWriteTask();
+        task.setFilterAU325BtnClickTwo(enable);
+        return task;
+    }
+
+    public static OrderTask setFilterAU325BtnClickMax(@IntRange(from = 1, to = 600) int max) {
+        ParamsWriteTask task = new ParamsWriteTask();
+        task.setFilterAU325BtnClickMax(max);
         return task;
     }
 
@@ -1552,8 +1591,7 @@ public class OrderTaskAssembler {
         return task;
     }
 
-    public static OrderTask setPeriodicScanImmediatelyReportDuration(@IntRange(from = 3, to = 65535) int duration,
-                                                                     @IntRange(from = 3, to = 65535) int interval) {
+    public static OrderTask setPeriodicScanImmediatelyReportDuration(@IntRange(from = 100, to = 65535) int duration, @IntRange(from = 1, to = 65535) int interval) {
         ParamsWriteTask task = new ParamsWriteTask();
         task.setPeriodicScanImmediatelyReportDuration(duration, interval);
         return task;
@@ -1565,9 +1603,7 @@ public class OrderTaskAssembler {
         return task;
     }
 
-    public static OrderTask setPeriodicScanPeriodicReportDuration(@IntRange(from = 3, to = 65535) int duration,
-                                                                  @IntRange(from = 3, to = 65535) int interval,
-                                                                  @IntRange(from = 3, to = 65535) int reportInterval) {
+    public static OrderTask setPeriodicScanPeriodicReportDuration(@IntRange(from = 3, to = 65535) int duration, @IntRange(from = 3, to = 65535) int interval, @IntRange(from = 3, to = 65535) int reportInterval) {
         ParamsWriteTask task = new ParamsWriteTask();
         task.setPeriodicScanPeriodicReportDuration(duration, interval, reportInterval);
         return task;
@@ -1597,8 +1633,7 @@ public class OrderTaskAssembler {
         return task;
     }
 
-    public static OrderTask setPeriodicScanTimingReportDuration(@IntRange(from = 3, to = 65535) int duration,
-                                                                @IntRange(from = 3, to = 65535) int interval) {
+    public static OrderTask setPeriodicScanTimingReportDuration(@IntRange(from = 3, to = 65535) int duration, @IntRange(from = 3, to = 65535) int interval) {
         ParamsWriteTask task = new ParamsWriteTask();
         task.setPeriodicScanTimingReportDuration(duration, interval);
         return task;
@@ -1691,6 +1726,11 @@ public class OrderTaskAssembler {
     public static OrderTask setPayloadOtherDataBlockContent(ArrayList<String> dataBlockList) {
         ParamsWriteTask task = new ParamsWriteTask();
         task.setPayloadOtherDataBlockContent(dataBlockList);
+        return task;
+    }
+    public static OrderTask setPayloadAU325Content(@IntRange(from = 0, to = 0x1F) int flag) {
+        ParamsWriteTask task = new ParamsWriteTask();
+        task.setPayloadAU325Content(flag);
         return task;
     }
 

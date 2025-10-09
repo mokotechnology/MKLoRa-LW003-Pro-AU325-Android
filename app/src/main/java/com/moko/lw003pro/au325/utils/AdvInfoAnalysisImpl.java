@@ -45,7 +45,7 @@ public class AdvInfoAnalysisImpl implements DeviceInfoParseable<AdvInfo> {
         Iterator iterator = map.keySet().iterator();
         while (iterator.hasNext()) {
             ParcelUuid parcelUuid = (ParcelUuid) iterator.next();
-            if (parcelUuid.toString().startsWith("0000aa19")) {
+            if (parcelUuid.toString().startsWith("0000bb0e")) {
                 byte[] bytes = map.get(parcelUuid);
                 if (bytes != null && bytes.length == 16) {
                     deviceType = bytes[0] & 0xFF;

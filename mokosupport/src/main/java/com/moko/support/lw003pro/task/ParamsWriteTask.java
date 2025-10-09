@@ -375,6 +375,7 @@ public class ParamsWriteTask extends OrderTask {
         };
 
     }
+
     public void setFilterBleScanChannel(@IntRange(from = 0, to = 0xC0) int channel) {
         byte[] cmdBytes = MokoUtils.toByteArray(ParamsKeyEnum.KEY_FILTER_SCAN_CHANNELS.getParamsKey(), 2);
         response.responseValue = data = new byte[]{
@@ -1031,7 +1032,6 @@ public class ParamsWriteTask extends OrderTask {
                 (byte) 0x01,
                 (byte) enable
         };
-
     }
 
     public void setFilterEddystoneTlmVersion(@IntRange(from = 0, to = 2) int version) {
@@ -1044,7 +1044,6 @@ public class ParamsWriteTask extends OrderTask {
                 (byte) 0x01,
                 (byte) version
         };
-
     }
 
     public void setFilterBXPAccEnable(@IntRange(from = 0, to = 1) int enable) {
@@ -1057,7 +1056,6 @@ public class ParamsWriteTask extends OrderTask {
                 (byte) 0x01,
                 (byte) enable
         };
-
     }
 
     public void setFilterBXPTHEnable(@IntRange(from = 0, to = 1) int enable) {
@@ -1070,7 +1068,6 @@ public class ParamsWriteTask extends OrderTask {
                 (byte) 0x01,
                 (byte) enable
         };
-
     }
 
     public void setFilterBXPDeviceEnable(@IntRange(from = 0, to = 1) int enable) {
@@ -1083,7 +1080,6 @@ public class ParamsWriteTask extends OrderTask {
                 (byte) 0x01,
                 (byte) enable
         };
-
     }
 
     public void setFilterOtherEnable(@IntRange(from = 0, to = 1) int enable) {
@@ -1096,7 +1092,6 @@ public class ParamsWriteTask extends OrderTask {
                 (byte) 0x01,
                 (byte) enable
         };
-
     }
 
     public void setFilterOtherRelationship(@IntRange(from = 0, to = 5) int relationship) {
@@ -1109,7 +1104,56 @@ public class ParamsWriteTask extends OrderTask {
                 (byte) 0x01,
                 (byte) relationship
         };
+    }
 
+    public void setFilterAU325Enable(@IntRange(from = 0, to = 1) int enable) {
+        byte[] cmdBytes = MokoUtils.toByteArray(ParamsKeyEnum.KEY_FILTER_AU325_ENABLE.getParamsKey(), 2);
+        response.responseValue = data = new byte[]{
+                (byte) 0xED,
+                (byte) 0x01,
+                (byte) cmdBytes[0],
+                (byte) cmdBytes[1],
+                (byte) 0x01,
+                (byte) enable
+        };
+    }
+
+    public void setFilterAU325BtnClick(@IntRange(from = 0, to = 1) int enable) {
+        byte[] cmdBytes = MokoUtils.toByteArray(ParamsKeyEnum.KEY_FILTER_AU325_BTN_CLICK.getParamsKey(), 2);
+        response.responseValue = data = new byte[]{
+                (byte) 0xED,
+                (byte) 0x01,
+                (byte) cmdBytes[0],
+                (byte) cmdBytes[1],
+                (byte) 0x01,
+                (byte) enable
+        };
+    }
+
+    public void setFilterAU325BtnClickTwo(@IntRange(from = 0, to = 1) int enable) {
+        byte[] cmdBytes = MokoUtils.toByteArray(ParamsKeyEnum.KEY_FILTER_AU325_BTN_CLICK_TWO.getParamsKey(), 2);
+        response.responseValue = data = new byte[]{
+                (byte) 0xED,
+                (byte) 0x01,
+                (byte) cmdBytes[0],
+                (byte) cmdBytes[1],
+                (byte) 0x01,
+                (byte) enable
+        };
+    }
+
+    public void setFilterAU325BtnClickMax(@IntRange(from = 1, to = 600) int max) {
+        byte[] cmdBytes = MokoUtils.toByteArray(ParamsKeyEnum.KEY_FILTER_AU325_BTN_CLICK_MAX.getParamsKey(), 2);
+        byte[] maxBytes = MokoUtils.toByteArray(max, 2);
+        response.responseValue = data = new byte[]{
+                (byte) 0xED,
+                (byte) 0x01,
+                (byte) cmdBytes[0],
+                (byte) cmdBytes[1],
+                (byte) 0x02,
+                (byte) maxBytes[0],
+                (byte) maxBytes[1],
+        };
     }
 
     public void setFilterOtherRules(ArrayList<String> filterOtherRules) {
@@ -1604,8 +1648,8 @@ public class ParamsWriteTask extends OrderTask {
         response.responseValue = data;
     }
 
-    public void setPeriodicScanImmediatelyReportDuration(@IntRange(from = 3, to = 65535) int duration,
-                                                         @IntRange(from = 3, to = 65535) int interval) {
+    public void setPeriodicScanImmediatelyReportDuration(@IntRange(from = 100, to = 65535) int duration,
+                                                         @IntRange(from = 1, to = 65535) int interval) {
         byte[] cmdBytes = MokoUtils.toByteArray(ParamsKeyEnum.KEY_PERIODIC_SCAN_IMMEDIATELY_REPORT_PARAMS.getParamsKey(), 2);
         byte[] durationBytes = MokoUtils.toByteArray(duration, 2);
         byte[] intervalBytes = MokoUtils.toByteArray(interval, 2);
@@ -1974,6 +2018,19 @@ public class ParamsWriteTask extends OrderTask {
 
     public void setPayloadOtherDataContent(@IntRange(from = 0, to = 0x1F) int flag) {
         byte[] cmdBytes = MokoUtils.toByteArray(ParamsKeyEnum.KEY_PAYLOAD_OTHER_CONTENT.getParamsKey(), 2);
+        response.responseValue = data = new byte[]{
+                (byte) 0xED,
+                (byte) 0x01,
+                (byte) cmdBytes[0],
+                (byte) cmdBytes[1],
+                (byte) 0x01,
+                (byte) flag,
+        };
+
+    }
+
+    public void setPayloadAU325Content(@IntRange(from = 0, to = 0x1F) int flag) {
+        byte[] cmdBytes = MokoUtils.toByteArray(ParamsKeyEnum.KEY_PAYLOAD_AU325_INFO.getParamsKey(), 2);
         response.responseValue = data = new byte[]{
                 (byte) 0xED,
                 (byte) 0x01,

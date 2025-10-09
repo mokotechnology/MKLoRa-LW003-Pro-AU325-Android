@@ -223,6 +223,19 @@
                 android:layout_height="50dp"
                 android:drawableRight="@drawable/ic_arrow_right"
                 android:gravity="center_vertical"
+                android:onClick="onAU325Content"
+                android:text="KIO_AU325 Content"
+                android:textColor="@color/black_333333"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <View style="@style/divider_line" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:drawableRight="@drawable/ic_arrow_right"
+                android:gravity="center_vertical"
                 android:onClick="onOtherTypeContent"
                 android:text="@string/payload_other_type_content"
                 android:textColor="@color/black_333333"
