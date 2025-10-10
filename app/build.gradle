@@ -37,6 +37,22 @@ android {
         }
     }
 
+    signingConfigs {
+        release {
+            keyAlias "moko"
+            keyPassword "123456"
+            storeFile file("../keystore/LW003BPro_AU325.jks")
+            storePassword "123456"
+        }
+
+        debug {
+            keyAlias "moko"
+            keyPassword "123456"
+            storeFile file("../keystore/LW003BPro_AU325.jks")
+            storePassword "123456"
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
