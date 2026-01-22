@@ -1799,4 +1799,16 @@ public class OrderTaskAssembler {
         task.setLowPowerSampleTimes(times);
         return task;
     }
+
+    public static OrderTask getEmptyBeaconPayload() {
+        ParamsReadTask task = new ParamsReadTask();
+        task.setData(ParamsKeyEnum.KEY_EMPTY_BEACON_PAYLOAD);
+        return task;
+    }
+
+    public static OrderTask setEmptyBeaconPayload(@IntRange(from = 0, to = 1) int enable) {
+        ParamsWriteTask task = new ParamsWriteTask();
+        task.setEmptyBeaconPayload(enable);
+        return task;
+    }
 }

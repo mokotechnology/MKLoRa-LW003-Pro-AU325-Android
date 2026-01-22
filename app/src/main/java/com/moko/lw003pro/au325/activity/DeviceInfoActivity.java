@@ -216,6 +216,7 @@ public class DeviceInfoActivity extends BaseActivity implements RadioGroup.OnChe
                                         break;
                                     case KEY_REPORT_DATA_MAX_LENGTH:
                                     case KEY_ADV_REPORT_ONLY_ENABLE:
+                                    case KEY_EMPTY_BEACON_PAYLOAD:
                                     case KEY_CONTINUITY_TRANSFER_ENABLE:
                                     case KEY_CHARGE_PRIORITY:
                                         if (result != 1) {
@@ -320,6 +321,11 @@ public class DeviceInfoActivity extends BaseActivity implements RadioGroup.OnChe
                                         if (length > 0) {
                                             int priority = value[5] & 0xFF;
                                             deviceFragment.setPriority(priority);
+                                        }
+                                        break;
+                                    case KEY_EMPTY_BEACON_PAYLOAD:
+                                        if (length > 0) {
+                                            scannerFragment.setEmptyBeaconPayload(value[5]);
                                         }
                                         break;
                                 }
@@ -531,12 +537,13 @@ public class DeviceInfoActivity extends BaseActivity implements RadioGroup.OnChe
         mBind.ivSave.setVisibility(View.VISIBLE);
         fragmentManager.beginTransaction().hide(loraFragment).show(scannerFragment).hide(generalFragment).hide(deviceFragment).commit();
         showSyncingProgressDialog();
-        List<OrderTask> orderTasks = new ArrayList<>();
+        List<OrderTask> orderTasks = new ArrayList<>(5);
         // scanner
         orderTasks.add(OrderTaskAssembler.getDataRetentionStrategy());
         orderTasks.add(OrderTaskAssembler.getReportDataMaxLength());
         orderTasks.add(OrderTaskAssembler.getAdvReportOnlyEnable());
         orderTasks.add(OrderTaskAssembler.getFilterDuplicateData());
+        orderTasks.add(OrderTaskAssembler.getEmptyBeaconPayload());
         LoRaLW003PROMokoSupport.getInstance().sendOrder(orderTasks.toArray(new OrderTask[]{}));
     }
 

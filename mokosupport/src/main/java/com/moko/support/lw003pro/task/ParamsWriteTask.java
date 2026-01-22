@@ -2232,6 +2232,20 @@ public class ParamsWriteTask extends OrderTask {
         };
     }
 
+
+    public void setEmptyBeaconPayload(@IntRange(from = 0, to = 1) int enable) {
+        byte[] cmdBytes = MokoUtils.toByteArray(ParamsKeyEnum.KEY_EMPTY_BEACON_PAYLOAD.getParamsKey(), 2);
+        response.responseValue = data = new byte[]{
+                (byte) 0xED,
+                (byte) 0x01,
+                (byte) cmdBytes[0],
+                (byte) cmdBytes[1],
+                (byte) 0x01,
+                (byte) enable
+        };
+    }
+
+
     public void setFilterNameRules(ArrayList<String> filterNameRules) {
         int length = 0;
         for (String name : filterNameRules) {

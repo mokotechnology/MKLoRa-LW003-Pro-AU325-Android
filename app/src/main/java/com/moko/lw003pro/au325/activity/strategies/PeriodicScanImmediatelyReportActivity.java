@@ -199,7 +199,7 @@ public class PeriodicScanImmediatelyReportActivity extends BaseActivity {
             ToastUtils.showToast(this, "Para error!");
             return;
         }
-        if (interval < duration) {
+        if ((interval * 1000) < duration) {
             ToastUtils.showToast(this, "Bluetooth scan interval shouldn't be less than Bluetooth scan duration");
             return;
         }

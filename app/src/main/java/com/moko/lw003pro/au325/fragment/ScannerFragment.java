@@ -75,9 +75,12 @@ public class ScannerFragment extends Fragment {
         mBind.tvDuplicateDataFilter.setText(mDuplicateDataFilterValues.get(duplicateData));
     }
 
+    public void setEmptyBeaconPayload(int enable) {
+        mBind.cbEmptyBeaconPayload.setChecked(enable == 1);
+    }
 
     public void saveParams() {
-        ArrayList<OrderTask> orderTasks = new ArrayList<>();
+        ArrayList<OrderTask> orderTasks = new ArrayList<>(5);
         int maxLength = (int) mBind.tvReportDataMaxLength.getTag();
         int strategy = (int) mBind.tvDataRetentionStrategy.getTag();
         int duplicateData = (int) mBind.tvDuplicateDataFilter.getTag();
@@ -85,6 +88,7 @@ public class ScannerFragment extends Fragment {
         orderTasks.add(OrderTaskAssembler.setFilterDuplicateData(duplicateData));
         orderTasks.add(OrderTaskAssembler.setDataRetentionStrategy(strategy));
         orderTasks.add(OrderTaskAssembler.setAdvReportOnlyEnable(enable));
+        orderTasks.add(OrderTaskAssembler.setEmptyBeaconPayload(mBind.cbEmptyBeaconPayload.isChecked() ? 1 : 0));
         orderTasks.add(OrderTaskAssembler.setReportDataMaxLength(maxLength));
         LoRaLW003PROMokoSupport.getInstance().sendOrder(orderTasks.toArray(new OrderTask[]{}));
     }

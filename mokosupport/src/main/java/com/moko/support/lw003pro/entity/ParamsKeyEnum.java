@@ -335,7 +335,9 @@ public enum ParamsKeyEnum implements Serializable {
     // KIO_AU325过滤button_click_s_max
     KEY_FILTER_AU325_BTN_CLICK_MAX(0x0B13),
     // KIO_AU325上报内容
-    KEY_PAYLOAD_AU325_INFO(0x0B20)
+    KEY_PAYLOAD_AU325_INFO(0x0B20),
+
+    KEY_EMPTY_BEACON_PAYLOAD(0x0B30),
     ;
 
     private int paramsKey;
